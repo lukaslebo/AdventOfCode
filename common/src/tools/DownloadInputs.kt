@@ -2,7 +2,7 @@ package tools
 
 import tools.core.Client
 
-private val years = setOf(2015, 2016, 2017, 2022, 2023, 2024, 2025)
+private val years = setOf(2015, 2016, 2017, 2022, 2023, 2024, 2025, 2026)
 private val days = 1..25
 
 /**
