@@ -17,20 +17,28 @@ fun <T> aStar(
     neighboursWithCost: T.() -> Collection<Pair<T, Int>>,
     heuristic: (T) -> Int = { 0 },
 ): Node<T>? {
-    val visited = mutableSetOf<T>()
+    val minCostByNode = mutableMapOf<T, Int>()
     val queue = PriorityQueue(compareBy<Node<T>> { it.cost + it.heuristic })
+
+    minCostByNode[from] = 0
     queue += Node(null, from, 0, heuristic(from))
 
     while (queue.isNotEmpty()) {
         val current = queue.poll()
 
+        val bestKnownCost = minCostByNode[current.value]
+        if (bestKnownCost != null && current.cost > bestKnownCost) continue
+
         if (goal(current.value)) return current
 
-        for ((next, cost) in current.value.neighboursWithCost()) {
-            if (next in visited) continue
-            visited += next
+        for ((next, stepCost) in current.value.neighboursWithCost()) {
+            val cost = current.cost + stepCost
+            val minCost = minCostByNode[next]
 
-            queue += Node(current, next, current.cost + cost, heuristic(next))
+            if (minCost == null || cost < minCost) {
+                minCostByNode[next] = cost
+                queue += Node(current, next, cost, heuristic(next))
+            }
         }
     }
     return null
