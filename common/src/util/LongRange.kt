@@ -1,6 +1,6 @@
-package algorithms
+package util
 
-fun List<LongRange>.withoutOverlaps(): List<LongRange> {
+fun List<LongRange>.mergeOverlappingRanges(): List<LongRange> {
     if (isEmpty()) return emptyList()
 
     val sorted = sortedBy { it.first }
@@ -21,3 +21,16 @@ fun List<LongRange>.withoutOverlaps(): List<LongRange> {
 }
 
 fun LongRange.size(): Long = last - first + 1
+
+fun LongRange.ascending(): LongRange =
+    if (first <= last) this else last..first
+
+fun LongRange.lessThan(limit: Long) =
+    if (last < limit) this
+    else if (first >= limit) null
+    else first until limit
+
+fun LongRange.greaterThan(limit: Long) =
+    if (first > limit) this
+    else if (last <= limit) null
+    else (limit + 1)..last
