@@ -1,8 +1,8 @@
 package day20
 
-import algorithms.withoutOverlaps
 import check
 import readInput
+import util.mergeOverlappingRanges
 
 fun main() {
     val testInput = readInput("2016", "Day20_test")
@@ -31,7 +31,7 @@ private fun part1(input: List<String>): Long {
 }
 
 private fun part2(input: List<String>): Long {
-    val blockedRanges = input.parseBlockedIpRanges().withoutOverlaps()
+    val blockedRanges = input.parseBlockedIpRanges().mergeOverlappingRanges()
     var allowedSize = maxAddress + 1
     for (blockedRange in blockedRanges) {
         allowedSize -= (blockedRange.last - blockedRange.first + 1)

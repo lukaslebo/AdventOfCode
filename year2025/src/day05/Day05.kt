@@ -1,9 +1,9 @@
 package day05
 
-import algorithms.size
-import algorithms.withoutOverlaps
 import check
 import readInput
+import util.mergeOverlappingRanges
+import util.size
 import util.splitByEmptyLines
 
 fun main() {
@@ -23,7 +23,7 @@ private fun part1(input: List<String>): Int {
 
 private fun part2(input: List<String>): Long {
     val freshRanges = input.parseIngredients().first
-    return freshRanges.withoutOverlaps().sumOf { it.size() }
+    return freshRanges.mergeOverlappingRanges().sumOf { it.size() }
 }
 
 private fun List<String>.parseIngredients(): Pair<List<LongRange>, List<Long>> {
